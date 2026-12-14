@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
-
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
@@ -52,8 +51,13 @@ export default function StudentWork() {
         <Routes>
           <Route path="/" element={<Home products={products} />} />
           <Route path="/checkout" element={<Checkout />} />
-          <Route path="/products/:id" element={<ProductDetails />} />
-          {user.isLoggedIn && <Route path="/account" element={<Account />} />}
+          <Route
+            path="/products/:id"
+            element={<ProductDetails products={products} />}
+          />
+          {user.isLoggedIn && (
+            <Route path="/account" element={<Account user={user} />} />
+          )}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
